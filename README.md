@@ -1,5 +1,7 @@
 # misk-crowdsec
 
+[![ci](https://github.com/traviscj/misk-crowdsec/actions/workflows/ci.yml/badge.svg)](https://github.com/traviscj/misk-crowdsec/actions/workflows/ci.yml)
+
 [CrowdSec](https://www.crowdsec.net/) for a [misk](https://github.com/cashapp/misk) service, in one
 module. Two halves, each on only when it has credentials:
 
