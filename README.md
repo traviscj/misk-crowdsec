@@ -36,6 +36,22 @@ class Gate @Inject constructor(private val crowdsec: Crowdsec, private val addre
 }
 ```
 
+## Using it
+
+    implementation("tcj:misk-crowdsec:0.1.0")
+    testImplementation(testFixtures("tcj:misk-crowdsec:0.1.0"))   // FakeLapi: an in-process CrowdSec local API
+
+It is not on Maven Central. Consumers pull it straight from this repository as a Gradle source
+dependency, in their `settings.gradle.kts` (version `0.1.0` resolves to the git tag `0.1.0`):
+
+    sourceControl {
+      gitRepository(uri("https://github.com/traviscj/misk-crowdsec.git")) { producesModule("tcj:misk-crowdsec") }
+    }
+
+or, to work on both at once, from a sibling checkout as a composite build:
+
+    file("../misk-crowdsec").takeIf { it.isDirectory }?.let { includeBuild(it) }
+
 ## Things to know
 
 - **Strike only what an honest client never does.** A ban made here is a ban on every port the
@@ -55,3 +71,7 @@ class Gate @Inject constructor(private val crowdsec: Crowdsec, private val addre
 `./gradlew test` (JDK from hermit: `. bin/activate-hermit`). `FakeLapi` is published as a test
 fixture for consumers. `LiveLapiTest` runs the same calls against a real local API when
 `CROWDSEC_LIVE_*` are set (see the file); verified against CrowdSec v1.7.7.
+
+## License
+
+MIT.
